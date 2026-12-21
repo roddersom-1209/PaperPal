@@ -8,6 +8,7 @@ Usage:
 import json
 import re
 import sys
+import unicodedata
 from pathlib import Path
  
 from pypdf import PdfReader
@@ -23,6 +24,7 @@ def read_pdf_words(path):
     words = []
     for page_no, page in enumerate(PdfReader(path).pages, start=1):
         text = page.extract_text() or ""
+        text = unicodedata.normalize("NFKC", text)  # expand ligatures such as "ﬁ" -> "fi"        
         text = re.sub(r"-\n(\w)", r"\1", text)  # re-join words hyphenated across line breaks
         words.extend((w, page_no) for w in text.split())
     return words

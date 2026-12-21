@@ -30,6 +30,8 @@ def test_first_relevant_rank():
     assert first_relevant_rank(results, Q) == 2
     assert first_relevant_rank(results[:1], Q) is None
 
+def test_normalize_text_expands_ligatures():
+    assert normalize_text("special classi\ufb01cation token") == "special classification token"
 
 def test_metrics_match_hand_example():
     ranks = [1, 3, None, 2]

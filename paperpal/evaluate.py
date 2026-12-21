@@ -12,6 +12,7 @@ Usage:
 import argparse
 import json
 import re
+import unicodedata
 from pathlib import Path
 
 from paperpal.chunking import load_chunks
@@ -21,9 +22,9 @@ DEPTH = 10  # how many results to retrieve per question; MRR is computed over th
 
 
 def normalize_text(text):
-    """Lowercase and replace every run of non-alphanumeric characters with one space."""
-    return " ".join(re.sub(r"[^a-z0-9]+", " ", text.lower()).split())
-
+    """Expand ligatures, lowercase, and replace every run of non-alphanumeric characters with one space."""
+    text = unicodedata.normalize("NFKC", text).lower()
+    return " ".join(re.sub(r"[^a-z0-9]+", " ", text).split())
 
 def load_questions(path="data/questions.jsonl"):
     return [json.loads(line) for line in Path(path).read_text().splitlines() if line.strip()]
