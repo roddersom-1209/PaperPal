@@ -26,6 +26,7 @@ def normalize_text(text):
     text = unicodedata.normalize("NFKC", text).lower()
     return " ".join(re.sub(r"[^a-z0-9]+", " ", text).split())
 
+
 def load_questions(path="data/questions.jsonl"):
     return [json.loads(line) for line in Path(path).read_text().splitlines() if line.strip()]
 
@@ -95,8 +96,16 @@ def main():
 
     from paperpal.bm25 import BM25Retriever
     from paperpal.dense import DenseRetriever
+    from paperpal.hybrid import HybridRetriever, RerankRetriever
 
-    retrievers = [("BM25", BM25Retriever(chunks)), ("Dense (all-MiniLM-L6-v2)", DenseRetriever(chunks))]
+    bm25, dense = BM25Retriever(chunks), DenseRetriever(chunks)
+    hybrid = HybridRetriever(chunks, [bm25, dense])
+    retrievers = [
+        ("BM25", bm25),
+        ("Dense (all-MiniLM-L6-v2)", dense),
+        ("Hybrid (RRF)", hybrid),
+        ("Hybrid + re-ranker", RerankRetriever(hybrid)),
+    ]
     rows, all_ranks = [], {}
     for name, retriever in retrievers:
         metrics, ranks = evaluate(retriever, questions)

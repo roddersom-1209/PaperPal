@@ -38,4 +38,13 @@ def test_low_quality_detects_repeated_text():
         "BERT is pre-trained with two unsupervised tasks: a masked language model "
         "that predicts randomly hidden tokens and next sentence prediction"
     )
+
+
+
+def test_low_quality_detects_partly_repeated_text():
+    from paperpal.chunking import is_low_quality
+
+    caption = "Figure 4: Two attention heads in layer 5 of 6 involved in anaphora resolution."
+    sentence = "The Law will never be perfect , but its application should be just . <EOS> <pad>"
+    assert is_low_quality(" ".join([caption, sentence, sentence, caption, sentence, sentence]))
  

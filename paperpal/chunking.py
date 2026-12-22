@@ -15,6 +15,7 @@ from pypdf import PdfReader
  
 CHUNK_WORDS = 250    # words per chunk
 OVERLAP_WORDS = 50   # words shared with the previous chunk, so passages are not cut at boundaries
+MAX_REPEAT_RATIO = 0.3   # above this, many 5-word sequences occur more than once (repeated sentences)
 MIN_UNIQUE_RATIO = 0.25  # below this, a chunk is mostly repeated text (e.g. extracted figure labels)
 MIN_ALPHA_RATIO = 0.5    # below this, most words contain no letters (e.g. tables, equations)
  
@@ -51,7 +52,14 @@ def is_low_quality(text):
         return True
     unique_ratio = len(set(words)) / len(words)
     alpha_ratio = sum(any(ch.isalpha() for ch in w) for w in words) / len(words)
-    return unique_ratio < MIN_UNIQUE_RATIO or alpha_ratio < MIN_ALPHA_RATIO
+    
+    shingles = [tuple(words[i:i + 5]) for i in range(len(words) - 4)]
+    repeat_ratio = 1 - len(set(shingles)) / len(shingles) if shingles else 0.0
+    return (
+        unique_ratio < MIN_UNIQUE_RATIO
+        or alpha_ratio < MIN_ALPHA_RATIO
+        or repeat_ratio > MAX_REPEAT_RATIO
+    )
  
  
 def build_chunks(folder, drop_low_quality=True):
