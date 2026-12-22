@@ -1,34 +1,35 @@
-{"question": "How many attention heads does the Transformer use?", "source": "attention.pdf", "answer": "h = 8 parallel attention layers"}
-{"question": "What is the dimension of the keys and values in each attention head?", "source": "attention.pdf", "answer": "dk = dv = dmodel/h = 64"}
-{"question": "How many identical layers are in the Transformer encoder?", "source": "attention.pdf", "answer": "stack of N = 6 identical layers"}
-{"question": "Why are the dot products scaled before the softmax in attention?", "source": "attention.pdf", "answer": "the dot products grow large in magnitude"}
-{"question": "What is the inner dimension of the position-wise feed-forward network?", "source": "attention.pdf", "answer": "inner-layer has dimensionality"}
-{"question": "What label smoothing value was used to train the Transformer?", "source": "attention.pdf", "answer": "label smoothing of value"}
-{"question": "What BLEU score does the Transformer reach on WMT 2014 English-to-German?", "source": "attention.pdf", "answer": "28.4 BLEU"}
-{"question": "Which optimizer was used to train the Transformer?", "source": "attention.pdf", "answer": "used the Adam optimizer"}
-{"question": "How many warmup steps does the learning rate schedule use?", "source": "attention.pdf", "answer": "warmup_steps = 4000"}
-{"question": "How does the Transformer encode the position of tokens?", "source": "attention.pdf", "answer": "sine and cosine functions of different frequencies"}
-{"question": "What hardware was the Transformer trained on?", "source": "attention.pdf", "answer": "8 NVIDIA P100 GPUs"}
-{"question": "What fraction of tokens does BERT mask during pre-training?", "source": "bert.pdf", "answer": "15% of all WordPiece tokens"}
-{"question": "When a token is chosen for masking, how often is it replaced by the [MASK] token?", "source": "bert.pdf", "answer": "the [MASK] token 80% of the time"}
-{"question": "How many parameters does BERT-base have?", "source": "bert.pdf", "answer": "Total Parameters=110M"}
-{"question": "How many parameters does BERT-large have?", "source": "bert.pdf", "answer": "Total Parameters=340M"}
-{"question": "How large is BERT's WordPiece vocabulary?", "source": "bert.pdf", "answer": "30,000 token vocabulary"}
-{"question": "How many words does the BooksCorpus used for BERT pre-training contain?", "source": "bert.pdf", "answer": "BooksCorpus (800M words)"}
-{"question": "What is the first token of every BERT input sequence?", "source": "bert.pdf", "answer": "special classification token"}
-{"question": "What is BERT's second pre-training task besides masked language modelling?", "source": "bert.pdf", "answer": "next sentence prediction"}
-{"question": "How long does BERT take to find the most similar pair among 10,000 sentences?", "source": "sbert.pdf", "answer": "65 hours"}
-{"question": "Which pooling strategy is the default in Sentence-BERT?", "source": "sbert.pdf", "answer": "The default configuration is MEAN"}
-{"question": "What network structures does Sentence-BERT use to fine-tune BERT?", "source": "sbert.pdf", "answer": "siamese and triplet network"}
-{"question": "Which datasets was SBERT trained on?", "source": "sbert.pdf", "answer": "Multi-Genre NLI"}
-{"question": "What does DPR use to encode questions and passages?", "source": "dpr.pdf", "answer": "two independent BERT"}
-{"question": "What training trick lets DPR reuse other questions' passages as negatives?", "source": "dpr.pdf", "answer": "in-batch negatives"}
-{"question": "By how much does DPR beat BM25 on top-20 passage retrieval accuracy?", "source": "dpr.pdf", "answer": "top-20 passage retrieval accuracy"}
-{"question": "Which library does DPR use to index the dense passage vectors?", "source": "dpr.pdf", "answer": "FAISS"}
-{"question": "How are Wikipedia articles split into passages in DPR?", "source": "dpr.pdf", "answer": "disjoint text blocks of 100 words"}
-{"question": "How many Wikipedia passages does DPR retrieve from?", "source": "dpr.pdf", "answer": "21,015,324 passages"}
-{"question": "What are the two variants of the RAG model?", "source": "rag.pdf", "answer": "RAG-Sequence"}
-{"question": "Which model does RAG use as its generator?", "source": "rag.pdf", "answer": "BART-large"}
-{"question": "What is RAG's non-parametric memory?", "source": "rag.pdf", "answer": "dense vector index of Wikipedia"}
-{"question": "What is RAG's parametric memory?", "source": "rag.pdf", "answer": "pre-trained seq2seq model"}
-{"question": "What search method does RAG use to find the top documents quickly?", "source": "rag.pdf", "answer": "Maximum Inner Product Search"}
+{"question": "How many attention heads does the Transformer use?", "source": "attention.pdf", "answer": "h = 8 parallel attention layers", "accept": ["8", "eight"]}
+{"question": "What is the dimension of the keys and values in each attention head?", "source": "attention.pdf", "answer": "dk = dv = dmodel/h = 64", "accept": ["64"]}
+{"question": "How many identical layers are in the Transformer encoder?", "source": "attention.pdf", "answer": "stack of N = 6 identical layers", "accept": ["6", "six"]}
+{"question": "Why are the dot products scaled before the softmax in attention?", "source": "attention.pdf", "answer": "the dot products grow large in magnitude", "accept": ["small gradients", "grow large", "large in magnitude", "vanishing gradients"]}
+{"question": "What is the inner dimension of the position-wise feed-forward network?", "source": "attention.pdf", "answer": "inner-layer has dimensionality", "accept": ["2048"]}
+{"question": "What label smoothing value was used to train the Transformer?", "source": "attention.pdf", "answer": "label smoothing of value", "accept": ["0 1"]}
+{"question": "What BLEU score does the Transformer reach on WMT 2014 English-to-German?", "source": "attention.pdf", "answer": "28.4 BLEU", "accept": ["28 4"]}
+{"question": "Which optimizer was used to train the Transformer?", "source": "attention.pdf", "answer": "used the Adam optimizer", "accept": ["adam"]}
+{"question": "How many warmup steps does the learning rate schedule use?", "source": "attention.pdf", "answer": "warmup_steps = 4000", "accept": ["4000", "4 000"]}
+{"question": "How does the Transformer encode the position of tokens?", "source": "attention.pdf", "answer": "sine and cosine functions of different frequencies", "accept": ["sine", "sinusoidal"]}
+{"question": "What hardware was the Transformer trained on?", "source": "attention.pdf", "answer": "8 NVIDIA P100 GPUs", "accept": ["p100"]}
+{"question": "What fraction of tokens does BERT mask during pre-training?", "source": "bert.pdf", "answer": "15% of all WordPiece tokens", "accept": ["15"]}
+{"question": "When a token is chosen for masking, how often is it replaced by the [MASK] token?", "source": "bert.pdf", "answer": "the [MASK] token 80% of the time", "accept": ["80"]}
+{"question": "How many parameters does BERT-base have?", "source": "bert.pdf", "answer": "Total Parameters=110M", "accept": ["110m", "110 million"]}
+{"question": "How many parameters does BERT-large have?", "source": "bert.pdf", "answer": "Total Parameters=340M", "accept": ["340m", "340 million"]}
+{"question": "How large is BERT's WordPiece vocabulary?", "source": "bert.pdf", "answer": "30,000 token vocabulary", "accept": ["30 000", "30000", "30k"]}
+{"question": "How many words does the BooksCorpus used for BERT pre-training contain?", "source": "bert.pdf", "answer": "BooksCorpus (800M words)", "accept": ["800m", "800 million"]}
+{"question": "What is the first token of every BERT input sequence?", "source": "bert.pdf", "answer": "special classification token", "accept": ["cls"]}
+{"question": "What is BERT's second pre-training task besides masked language modelling?", "source": "bert.pdf", "answer": "next sentence prediction", "accept": ["next sentence prediction", "nsp"]}
+{"question": "How long does BERT take to find the most similar pair among 10,000 sentences?", "source": "sbert.pdf", "answer": "65 hours", "accept": ["65 hours"]}
+{"question": "Which pooling strategy is the default in Sentence-BERT?", "source": "sbert.pdf", "answer": "The default configuration is MEAN", "accept": ["mean"]}
+{"question": "What network structures does Sentence-BERT use to fine-tune BERT?", "source": "sbert.pdf", "answer": "siamese and triplet network", "accept": ["siamese"]}
+{"question": "Which datasets was SBERT trained on?", "source": "sbert.pdf", "answer": "Multi-Genre NLI", "accept": ["nli", "snli", "multinli"]}
+{"question": "What does DPR use to encode questions and passages?", "source": "dpr.pdf", "answer": "two independent BERT", "accept": ["bert"]}
+{"question": "What training trick lets DPR reuse other questions' passages as negatives?", "source": "dpr.pdf", "answer": "in-batch negatives", "accept": ["in batch"]}
+{"question": "By how much does DPR beat BM25 on top-20 passage retrieval accuracy?", "source": "dpr.pdf", "answer": "top-20 passage retrieval accuracy", "accept": ["9 19", "9 to 19"]}
+{"question": "Which library does DPR use to index the dense passage vectors?", "source": "dpr.pdf", "answer": "FAISS", "accept": ["faiss"]}
+{"question": "How are Wikipedia articles split into passages in DPR?", "source": "dpr.pdf", "answer": "disjoint text blocks of 100 words", "accept": ["100 words", "100 word"]}
+{"question": "How many Wikipedia passages does DPR retrieve from?", "source": "dpr.pdf", "answer": "21,015,324 passages", "accept": ["21 015 324", "21 million", "21m"]}
+{"question": "What are the two variants of the RAG model?", "source": "rag.pdf", "answer": "RAG-Sequence", "accept": ["rag token"]}
+{"question": "Which model does RAG use as its generator?", "source": "rag.pdf", "answer": "BART-large", "accept": ["bart"]}
+{"question": "What is RAG's non-parametric memory?", "source": "rag.pdf", "answer": "dense vector index of Wikipedia", "accept": ["wikipedia"]}
+{"question": "What is RAG's parametric memory?", "source": "rag.pdf", "answer": "pre-trained seq2seq model", "accept": ["seq2seq", "sequence to sequence", "bart"]}
+{"question": "What search method does RAG use to find the top documents quickly?", "source": "rag.pdf", "answer": "Maximum Inner Product Search", "accept": ["maximum inner product", "mips"]}
+ 
